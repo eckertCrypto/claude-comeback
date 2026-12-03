@@ -205,4 +205,4 @@ the protocol, then run the real hook in every POSIX shell on the machine.
 
 MIT. See [LICENSE](LICENSE).
 
-Made by [Genís Subils](https://gsubils.com).
+Made by [Gsubils](https://gsubils.com).
