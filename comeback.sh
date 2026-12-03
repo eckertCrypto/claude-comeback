@@ -35,9 +35,9 @@ carry() {
       --chrome | --no-chrome | --ide | --verbose | --brief | --safe-mode | --restricted | --strict-mcp-config) keep "$a" ;;
       --model | --permission-mode | --agent | --effort | --setting-sources) next=value flag=$a ;;
       --settings | --plugin-dir | --mcp-config | --add-dir) next=path flag=$a ;;
-      # These pick a session or name one: --resume does that job now.
+      # These pick a session, name one or debug this run: read past them.
       -c | --continue | --fork-session) ;;
-      -r | --resume | --session-id | -n | --name | -w | --worktree) next=skip ;;
+      -r | --resume | --session-id | -n | --name | -w | --worktree | -d | --debug) next=skip ;;
       *) break ;;
     esac
   done

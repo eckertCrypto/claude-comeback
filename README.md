@@ -97,7 +97,7 @@ The session, its folder, and the launch flags that shape a session:
 | Kept | Left out |
 |---|---|
 | `--model`, `--effort`, `--agent` | The first prompt |
-| `--permission-mode`, `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions` | `--resume`, `--continue`, `--fork-session`, `--session-id`, `--name`, `--worktree` |
+| `--permission-mode`, `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions` | `--resume`, `--continue`, `--fork-session`, `--session-id`, `--name`, `--worktree`, `--debug` |
 | `--settings`, `--setting-sources`, `--plugin-dir`, `--mcp-config`, `--strict-mcp-config`, `--add-dir` | `--print`: a one-shot run is never reported |
 | `--chrome`, `--no-chrome`, `--ide`, `--verbose`, `--brief`, `--safe-mode`, `--restricted` | Every other flag |
 

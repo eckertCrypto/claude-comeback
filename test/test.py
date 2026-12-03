@@ -217,6 +217,8 @@ class Hook(unittest.TestCase):
             "claude what does --dangerously-skip-permissions do": [],
             "claude --resume 11111111-2222-3333-4444-555555555555 --fork-session --model opus": ["--model", "opus"],
             "claude -c --verbose": ["--verbose"],
+            "claude --debug --model opus": ["--model", "opus"],
+            "claude -d api,hooks --verbose": ["--verbose"],
             "claude -r --model opus": ["--model", "opus"],
             "claude -n my session --model opus": [],
             "claude --session-id 11111111-2222-3333-4444-555555555555 -w feature --ide": ["--ide"],
