@@ -1,26 +1,52 @@
 <!doctype html>
 <meta charset="utf-8">
-<style>html,body{margin:0;background:transparent}svg{display:block}</style>
+<!-- icon.png. A boomerang: the thing that comes back. Rendered by render.py. -->
+<style>html, body { margin: 0; background: transparent } svg { display: block }</style>
 <svg width="512" height="512" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#0c0c0c"/></linearGradient>
-    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="300" y1="290" x2="740" y2="760">
-      <stop offset="0" stop-color="#5f7bff"/><stop offset=".5" stop-color="#8b54f7"/><stop offset="1" stop-color="#ff7a6e"/>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b2e"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd564"/><stop offset=".5" stop-color="#ff8a3c"/><stop offset="1" stop-color="#f0462f"/>
     </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-opacity=".28"/></filter>
+    <linearGradient id="light" x1="0" y1="0" x2=".8" y2=".8">
+      <stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-opacity=".3"/></filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="44"/></filter>
+    <clipPath id="clip"><path class="squircle"/></clipPath>
   </defs>
-  <path id="squircle" fill="url(#body)" filter="url(#shadow)"/>
-  <path id="edge" fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
-  <!-- The way back: an arc that returns to where it started, and the cursor waiting there. -->
-  <path d="M 722.7 549.2 A 214 214 0 1 1 663.3 360.7" fill="none" stroke="url(#g)" stroke-width="56" stroke-linecap="round"/>
-  <path d="M 671.1 272.8 L 684.5 381.9 L 575.4 368.5" fill="none" stroke="url(#g)" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="474" y="437" width="76" height="150" rx="18" fill="#f5f5f7"/>
+  <path class="squircle" fill="url(#body)" filter="url(#shadow)"/>
+  <g clip-path="url(#clip)"><g id="mark">
+    <path class="boomerang" fill="url(#sun)" filter="url(#glow)" opacity=".5"/>
+    <path class="boomerang" fill="url(#sun)"/>
+    <path class="boomerang" fill="none" stroke="url(#light)" stroke-width="4"/>
+  </g></g>
+  <path class="squircle" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2"/>
 </svg>
 <script>
+  const at = (p) => p.map((v) => v.toFixed(1)).join(" ");
+  const set = (name, d) => document.querySelectorAll("." + name).forEach((e) => e.setAttribute("d", d));
+
   // Apple's icon shape: a superellipse, 824 of 1024.
-  const pts = []; const c = 512, r = 412, n = 5;
-  for (let i = 0; i <= 720; i++) { const t = i / 720 * 2 * Math.PI, x = Math.cos(t), y = Math.sin(t);
-    pts.push((c + r * Math.sign(x) * Math.abs(x) ** (2 / n)).toFixed(2) + " " + (c + r * Math.sign(y) * Math.abs(y) ** (2 / n)).toFixed(2)); }
-  const d = "M" + pts.join("L") + "Z";
-  squircle.setAttribute("d", d); edge.setAttribute("d", d);
+  const pts = [];
+  for (let i = 0; i < 720; i++) { const t = i / 720 * 2 * Math.PI, x = Math.cos(t), y = Math.sin(t);
+    pts.push(at([512 + 412 * Math.sign(x) * Math.abs(x) ** .4, 512 + 412 * Math.sign(y) * Math.abs(y) ** .4])); }
+  set("squircle", "M" + pts.join("L") + "Z");
+
+  // Two arms that taper from a wide elbow to round tips, one longer than the other.
+  const elbow = [0, 0], half = 47 * Math.PI / 180, tip = 50, wide = 108;
+  const mix = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  const arm = (length, side) => {
+    const end = [-Math.cos(half) * length, -side * Math.sin(half) * length], n = [Math.sin(half) * tip, -side * Math.cos(half) * tip];
+    return { out: [end[0] + n[0], end[1] + n[1]], in: [end[0] - n[0], end[1] - n[1]] };
+  };
+  const a = arm(420, 1), b = arm(300, -1), outer = [wide / Math.sin(half), 0], inner = [-wide / Math.sin(half), 0];
+  set("boomerang", `M${at(a.out)} L${at(mix(outer, a.out, .7))} Q${at(outer)} ${at(mix(outer, b.out, .7))} L${at(b.out)}
+    A${tip} ${tip} 0 0 1 ${at(b.in)} L${at(mix(inner, b.in, .45))} Q${at(inner)} ${at(mix(inner, a.in, .45))} L${at(a.in)} A${tip} ${tip} 0 0 1 ${at(a.out)}Z`);
+
+  // Tilt it as if thrown, then centre what is drawn, not the elbow.
+  mark.setAttribute("transform", "rotate(-14)");
+  const box = mark.querySelectorAll("path")[1].getBoundingClientRect(), k = 1024 / 512;
+  const cx = (box.left + box.width / 2) * k, cy = (box.top + box.height / 2) * k;
+  mark.setAttribute("transform", `translate(${(512 - cx).toFixed(1)} ${(516 - cy).toFixed(1)}) rotate(-14)`);
 </script>

@@ -18,9 +18,16 @@ obvious.
   isolated core: `HC_SESSION=<name>` with scratch `XDG_STATE_HOME`,
   `XDG_RUNTIME_DIR` and `XDG_CONFIG_HOME`, and unset `HC_TERMINAL_ID`,
   `HC_TERMINAL_SOCKET`, `HC_SCOPE` and `HC_SOCKET` first.
-- Images are HTML in `docs/src`, captured with a headless WebKit (`wk`), never
-  a visible browser: `icon.html` at 512x512, `scenes.html?hero` at 900x560,
-  `?before` and `?after` at 420x300.
+- Images are HTML in `docs/src`, rendered by `python3 docs/src/render.py` (all
+  of them, or the ones named: `icon`, `hero`, `before`, `after`, `social`). It
+  drives a headless WebKit (`wk`), never a visible browser, and needs Pillow.
+  Every image has a transparent background, so look at it on dark and on
+  white before committing. `docs/social.png` is the repository's social
+  preview, which is uploaded by hand in the repository settings.
+- The mark is a boomerang in warm colours (`#ffd564`, `#ff8a3c`, `#f0462f`) on
+  the dark icon shape. The owner asked for colours that share nothing with
+  Corners, his other app, which is blue and violet.
+- The author's public name here is Gsubils.
 
 ## Checks
 
