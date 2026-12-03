@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "exec sh \"${CLAUDE_PLUGIN_ROOT}/comeback.sh\"", "timeout": 5 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "exec sh \"${CLAUDE_PLUGIN_ROOT}/comeback.sh\"", "timeout": 5, "async": true }] }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "prompt_input_exit|logout",
+        "hooks": [{ "type": "command", "command": "exec sh \"${CLAUDE_PLUGIN_ROOT}/comeback.sh\" clear", "timeout": 5 }]
+      }
+    ]
+  }
+}
