@@ -46,17 +46,18 @@ keep() { for word; do flags="$flags,$(b64 "$word")" n=$((n + 1)); done; }
 
 [ "${0##*/}" = comeback.sh ] || return 0  # sourced by the tests
 
+exec 2> /dev/null  # a hook never prints
 mode=$1
 input=$(cat)
 # Claude Code's own shells can't use this token: a command it runs must not register one of its own.
 [ -z "$CLAUDE_ENV_FILE" ] || echo 'unset OSC7577_TOKEN' >> "$CLAUDE_ENV_FILE"
 set -f
 # The hook is exec'd, so its parent is the claude process: the one to bring back.
-set -- $(ps -ww -o tty=,args= -p "$PPID" 2>/dev/null)
+set -- $(ps -ww -o tty=,args= -p "$PPID")
 case $1 in '' | \?*) exit 0 ;; esac  # not on a terminal: claude -p from a tool, an IDE, the SDK
 tty=/dev/$1
 # Claude Code keeps hook output, so the report goes to its terminal, in one write.
-send() { osc "$PPID" "$(date +%s)" "$1" > "$tty"; } 2>/dev/null
+send() { osc "$PPID" "$(date +%s)" "$1" > "$tty"; }
 
 if [ "$mode" = clear ]; then
   # A signal (shutdown, a closed terminal) says "other": that is when the record is needed.

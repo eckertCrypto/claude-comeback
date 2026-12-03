@@ -141,7 +141,7 @@ and `--permission-mode bypassPermissions` are left out.
 | [Herdr](https://herdr.dev) | herdr-core 0.1.23 or later. Tested: the report is accepted, and a lost pane comes back in its conversation |
 | [Rex](https://www.superlogical.com/rex) | Not tested. Its built-in rule for `claude --resume <uuid>` matches what Comeback reports |
 | Other terminals and multiplexers | Any that implement OSC 7577 |
-| macOS, Linux | Yes. It needs `sh`, `ps`, `base64` and `openssl`, which both ship with |
+| macOS, Linux | Yes. It needs `sh`, `ps`, `base64` and `openssl`, which both ship with. BusyBox's `ps` is not enough: on Alpine, install `procps` |
 | Windows | Not in this version |
 
 ## Already using Revive or another resume mod?
@@ -160,7 +160,7 @@ Measured on a MacBook Air (M3) running macOS 27.
 | One report | ~20 ms |
 | In a terminal without OSC 7577 | ~4 ms: it exits on its first line |
 | Running in the background | Nothing. It runs when a session starts or ends, and when you send a message |
-| Code | 82 lines of POSIX shell |
+| Code | 83 lines of POSIX shell |
 
 Claude Code keeps what a hook prints, so the report is written straight to the
 terminal, in a single write. I wrote 550,000 reports to a pane while Claude Code

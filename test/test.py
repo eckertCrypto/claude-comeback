@@ -284,6 +284,7 @@ class Hook(unittest.TestCase):
                 self.assertEqual(f.read().splitlines()[-1], "unset OSC7577_TOKEN")
             got = subprocess.run(["sh", "-c", f'. "{env_file}"; echo "${{OSC7577_TOKEN-gone}}"'], env={"OSC7577_TOKEN": TOKEN}, capture_output=True)
             self.assertEqual(got.stdout, b"gone\n")
+            self.report(shell, env={"CLAUDE_ENV_FILE": os.path.join(self.tmp, "missing", "env.sh")}.items())
 
 
 if __name__ == "__main__":
