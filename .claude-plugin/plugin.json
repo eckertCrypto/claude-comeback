@@ -1,0 +1,20 @@
+{
+  "name": "comeback",
+  "version": "1.0.0",
+  "description": "Restart your Mac. Claude Code picks up where it left off. The OSC 7577 (Program Resume Protocol) adapter Claude Code is missing.",
+  "icon": "docs/icon.png",
+  "author": {
+    "name": "Genís Subils",
+    "url": "https://gsubils.com"
+  },
+  "homepage": "https://github.com/subils/Comeback",
+  "repository": "https://github.com/subils/Comeback",
+  "license": "MIT",
+  "keywords": [
+    "osc-7577",
+    "resume",
+    "terminal",
+    "herdr",
+    "session"
+  ]
+}

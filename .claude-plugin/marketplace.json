@@ -1,0 +1,15 @@
+{
+  "name": "comeback",
+  "description": "Comeback: the OSC 7577 (Program Resume Protocol) adapter Claude Code is missing.",
+  "owner": {
+    "name": "Genís Subils",
+    "url": "https://gsubils.com"
+  },
+  "plugins": [
+    {
+      "name": "comeback",
+      "source": "./",
+      "description": "Restart your Mac. Claude Code picks up where it left off. The OSC 7577 (Program Resume Protocol) adapter Claude Code is missing."
+    }
+  ]
+}
