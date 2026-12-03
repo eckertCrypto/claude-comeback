@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- hero.png, before.png and after.png: scenes.html?hero | ?before | ?after, captured with a headless WebKit. -->
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; place-items: center; font: 11.5px/1.55 ui-monospace, "SF Mono", Menlo, monospace; color: #d6d6dc;
+         background: linear-gradient(140deg, #10173d 0%, #2b2f9e 28%, #6c45e6 52%, #c56fe9 72%, #fb7b74 88%, #ffb98a 100%); }
+  .window { background: #101012; border-radius: 14px; box-shadow: 0 0 0 1px #ffffff1f, 0 30px 80px #0009; overflow: hidden; display: flex; flex-direction: column; }
+  .bar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #18181b; border-bottom: 1px solid #ffffff12; font: 12px system-ui; color: #8e8e99; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: #3a3a40; }
+  .bar span { margin-left: 10px; padding: 4px 12px; border-radius: 7px; }
+  .bar span.on { background: #ffffff12; color: #e9e9ee; }
+  .panes { flex: 1; display: grid; gap: 1px; background: #ffffff14; }
+  .pane { background: #101012; padding: 15px 17px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+  .pane p { margin: 0 0 10px; }
+  .row { display: flex; gap: 8px; }
+  .dim { color: #6f6f7b; } .you { color: #f2f2f5; } .ok { color: #7ee2a8; } .hl { color: #b79cff; }
+  .grow { flex: 1; }
+  .input { border: 1px solid #ffffff24; border-radius: 8px; padding: 6px 10px; color: #f2f2f5; }
+  .cursor { display: inline-block; width: 7px; height: 14px; background: #e9e9ee; vertical-align: -2px; }
+  .pane .mode { color: #b79cff; margin: 7px 0 0; font-size: 10.5px; }
+  body.before, body.after { background: #101012; place-items: stretch; }
+  body.before .window, body.after .window { border-radius: 0; box-shadow: none; }
+</style>
+<body>
+<script>
+  const scene = location.search.slice(1) || "hero";
+  document.body.className = scene;
+  const pane = (dir, model, ask, answer, mode = "accept edits on") => `<div class="pane">
+<p><span class="hl">✻</span> <span class="you">Claude Code</span> <span class="dim">· ${model} · ${dir}</span></p>
+<p class="row you"><span>❯</span><span>${ask}</span></p>
+<p class="row"><span class="ok">⏺</span><span>${answer}</span></p>
+<div class="grow"></div><div class="input">❯ <span class="cursor"></span></div><p class="mode">⏵⏵ ${mode}</p></div>`;
+  const shell = (dir) => `<div class="pane"><p><span class="dim">${dir}</span> % <span class="cursor"></span></p></div>`;
+  const shop = ["~/code/shop", "Fable 5.2", "the checkout total is off by a cent on some carts",
+    "Found it. Tax was rounded on each line, not on the subtotal. Fixed in cart/totals.ts, with a test for the three carts that failed."];
+  const scenes = {
+    hero: [900, 560, "1fr 1fr / 1.1fr 1fr", [
+      pane(...shop).replace('class="pane"', 'class="pane" style="grid-row: span 2"'),
+      pane("~/code/api", "Opus 5.5", "why is /orders slow since Monday?", "The new index is never used: the query casts created_at to text. Removed the cast.", "plan mode on"),
+      pane("~/notes", "Fable 5.2", "turn this week's notes into a changelog", "Done. CHANGELOG.md has 14 entries, grouped by area."),
+    ]],
+    before: [420, 300, "1fr / 1fr", [shell("~/code/shop")]],
+    after: [420, 300, "1fr / 1fr", [pane(...shop)]],
+  };
+  const [w, h, grid, panes] = scenes[scene];
+  const hero = scene === "hero";
+  document.body.innerHTML = `<div class="window" style="width:${hero ? w - 150 : w}px;height:${hero ? h - 120 : h}px">
+    ${hero ? '<div class="bar"><i></i><i></i><i></i><span class="on">shop</span><span>api</span><span>notes</span></div>' : ""}
+    <div class="panes" style="grid-template:${grid}">${panes.join("")}</div></div>`;
+</script>
