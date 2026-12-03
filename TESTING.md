@@ -70,6 +70,13 @@ Apple menu, then Restart. Log in and open Herdr.
 
 No pane should show stray characters, and none should start Claude Code twice.
 
+A pane whose folder Claude Code doesn't remember as trusted, such as your home
+folder, shows the trust question first. That is Claude Code starting, not an
+error.
+
+Tested on 03/12/2026 with Herdr (herdr-core 0.1.23) on macOS 27.2: a session
+in the home folder came back in its conversation after a real restart.
+
 ### If a pane comes back as a shell
 
 - Did it have a token before the restart (step 2)?

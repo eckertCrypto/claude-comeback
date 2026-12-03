@@ -190,6 +190,9 @@ Until then, a few limits are worth knowing:
   variable on its own.
 - Whether and when a pane is resumed is the terminal's decision. A report is a
   hint.
+- A session comes back the way `claude` starts in that folder. In a folder
+  Claude Code doesn't remember as trusted, such as your home folder, it asks
+  whether you trust it before it resumes.
 
 ## Tests
 
