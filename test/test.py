@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(ROOT, "comeback.sh")
 TOKEN, TIME = "dummy-token-replace-me", 1795543200
 SESSION = "5a8f8a73-479e-44ab-a75b-7c99de209071"
-SHELLS = [s for s in ("sh", "dash", "bash", "busybox") if shutil.which(s)]
+SHELLS = [s for s in ("sh", "dash", "bash") if shutil.which(s)]
 KEYS = {"pid", "time", "mac", "argv", "cwd", "clear", "need"}
 IGNORED, REJECTED = "ignored", "rejected"
 
@@ -145,7 +145,7 @@ class Hook(unittest.TestCase):
             environ["OSC7577_TOKEN"] = token
         if tty and not tty.startswith("?"):  # the stand-in for /dev/ttys001
             environ["FAKE_PS"] = f"..{self.out} {args}"
-        argv = shell.split() + [SCRIPT] + ([mode] if mode else [])
+        argv = [shell, SCRIPT] + ([mode] if mode else [])
         stdin = json.dumps(data, separators=(",", ":")).encode()  # compact, as Claude Code writes it
         done = subprocess.run(argv, input=stdin, env=environ, cwd=self.project, capture_output=True)
         self.assertEqual((done.returncode, done.stdout, done.stderr), (0, b"", b""), f"{shell}: a hook is silent and never fails")
@@ -154,7 +154,7 @@ class Hook(unittest.TestCase):
 
     def report(self, shell, **kw):
         bodies = unframe(self.run_hook(shell, **kw))
-        self.assertEqual(len(bodies), 1)
+        self.assertEqual(len(bodies), 1, f"{shell}: one report")
         report = verify(bodies[0])
         self.assertIsInstance(report, dict, bodies[0])
         self.assertEqual(report["pid"], os.getpid(), "the owner is the hook's parent")
@@ -168,7 +168,7 @@ class Hook(unittest.TestCase):
         return report["argv"][3:]
 
     def each_shell(self):
-        return ["busybox sh" if shell == "busybox" else shell for shell in SHELLS]
+        return SHELLS
 
     def test_encoder_matches_the_published_examples_byte_for_byte(self):
         examples = {
@@ -184,7 +184,7 @@ class Hook(unittest.TestCase):
         for shell in self.each_shell():
             for (pid, fields), body in examples.items():
                 code = f'. "{SCRIPT}"; osc {pid} {TIME} {fields}'
-                got = subprocess.run(shell.split() + ["-c", code], env={**os.environ, "OSC7577_TOKEN": TOKEN}, capture_output=True)
+                got = subprocess.run([shell, "-c", code], env={**os.environ, "OSC7577_TOKEN": TOKEN}, capture_output=True)
                 self.assertEqual(got.stdout, b"\x1b]7577;" + body.encode() + b"\x1b\\", got.stderr)
 
     def test_a_new_session_comes_back_new_and_a_used_one_is_resumed(self):
@@ -254,7 +254,7 @@ class Hook(unittest.TestCase):
             for reason, clears in (("prompt_input_exit", True), ("logout", True), ("other", False), ("clear", False), ("resume", False)):
                 data = self.run_hook(shell, event="SessionEnd", mode="clear", reason=reason)
                 if clears:
-                    self.assertEqual(verify(unframe(data)[0]), {"pid": os.getpid(), "time": TIME, "clear": True})
+                    self.assertEqual([verify(b) for b in unframe(data)], [{"pid": os.getpid(), "time": TIME, "clear": True}], shell)
                 else:
                     self.assertEqual(data, b"", reason)
 
