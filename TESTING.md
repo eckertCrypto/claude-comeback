@@ -35,7 +35,11 @@ This takes five minutes, most of them waiting for the Mac.
    A pane that prints nothing was created before the update. It gets a token
    the next time Herdr restores it, so it works from the second restart on.
 
-3. Set up four panes:
+3. Start the `claude` sessions for this test now. A session that was already
+   running when the plugin was installed doesn't have its hooks, and reports
+   nothing until it is started again.
+
+4. Set up four panes:
 
    | Pane | What to do | What it tests |
    |---|---|---|
@@ -44,7 +48,7 @@ This takes five minutes, most of them waiting for the Mac.
    | C | `claude`, and type nothing | A session with nothing to resume |
    | D | `claude`, send a message, then `/exit` | Quitting on purpose |
 
-4. Optional: see the notes Herdr holds. Expect one line each for A, B and C,
+5. Optional: see the notes Herdr holds. Expect one line each for A, B and C,
    and none for D.
 
    ```sh
@@ -69,6 +73,7 @@ No pane should show stray characters, and none should start Claude Code twice.
 ### If a pane comes back as a shell
 
 - Did it have a token before the restart (step 2)?
+- Was `claude` started after the plugin was installed (step 3)?
 - Was a message sent in it? Pane C comes back new, never resumed.
 - Look at what the core says: `tail -50 ~/.local/state/herdr-core/default/core.log`.
 - `claude --resume <id>` in that pane should still work by hand. The ID is the
