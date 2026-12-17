@@ -68,10 +68,13 @@ fi
 id=${input#*'"session_id":"'}
 id=${id%%'"'*}
 case $id in '' | *[!0-9a-f-]*) exit 0 ;; esac
-# A session that has no transcript yet can't be resumed: it comes back as a new one.
+# A session that has no transcript yet can't be resumed: it comes back as a new one. A resumed
+# session always has one, even where the path names a folder it wasn't started in.
 file=${input#*'"transcript_path":"'}
 file=${file%%'"'*}
-case $input in *'"hook_event_name":"SessionStart"'*) [ -e "$file" ] || id= ;; esac
+case $input in *'"hook_event_name":"SessionStart"'*)
+  case $input in *'"source":"resume"'*) ;; *) [ -e "$file" ] || id= ;; esac
+esac
 
 until [ $# = 0 ] || [ "${1##*/}" = claude ]; do shift; done  # past the program's name
 [ $# = 0 ] || shift

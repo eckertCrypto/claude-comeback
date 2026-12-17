@@ -195,6 +195,15 @@ class Hook(unittest.TestCase):
             self.assertEqual(self.report(shell, event="UserPromptSubmit")["argv"], ["claude", "--resume", SESSION])
             self.assertEqual(self.argv(shell, "claude", source="clear"), [])
 
+    def test_a_session_resumed_in_another_folder_is_resumed_again(self):
+        # `claude --resume <id>` in a folder the session wasn't started in: Claude Code names a
+        # transcript under this folder's project, which doesn't exist. The session still has one.
+        for shell in self.each_shell():
+            if os.path.exists(self.transcript):
+                os.remove(self.transcript)
+            self.assertEqual(self.report(shell, source="resume")["argv"], ["claude", "--resume", SESSION])
+            self.assertEqual(self.report(shell, source="startup")["argv"], ["claude"])
+
     def test_flags_that_shape_the_session_are_kept(self):
         other = os.path.join(self.tmp, "lib")
         os.makedirs(other)

@@ -47,9 +47,10 @@ This takes five minutes, most of them waiting for the Mac.
    | B | Another folder, `claude --model sonnet`, send a message | A flag comes back |
    | C | `claude`, and type nothing | A session with nothing to resume |
    | D | `claude`, send a message, then `/exit` | Quitting on purpose |
+   | E | Another folder, `claude --resume <id of pane A's session>`, type nothing | A session resumed where it wasn't started |
 
-5. Optional: see the notes Herdr holds. Expect one line each for A, B and C,
-   and none for D.
+5. Optional: see the notes Herdr holds. Expect one line each for A, B, C and
+   E, and none for D.
 
    ```sh
    grep -o '"argv":\["claude"[^]]*\]' ~/.local/state/herdr-core/default/terminals.json
@@ -67,6 +68,7 @@ Apple menu, then Restart. Log in and open Herdr.
 | B | The same, with Sonnet as the model |
 | C | Claude Code with a new, empty session, in the same folder |
 | D | A shell. Claude Code is not started |
+| E | Claude Code, in pane A's conversation, in pane E's folder |
 
 No pane should show stray characters, and none should start Claude Code twice.
 

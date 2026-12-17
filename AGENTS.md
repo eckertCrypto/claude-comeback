@@ -48,3 +48,8 @@ changes.
   process. That pid is the owner in every report.
 - `SessionEnd` reasons, tested on 2.1.335: `prompt_input_exit` and `logout` are
   deliberate, signals report `other`. Only the first two clear.
+- `SessionStart` carries `source`: `startup`, `resume`, `clear` or `compact`.
+  Its `transcript_path` is built from the current folder, so for a session
+  resumed in another folder than it was started in it names a file that
+  doesn't exist (seen on 2.1.351). With `source` `resume` the script keeps
+  the id without looking for the file.

@@ -67,7 +67,9 @@ In any other terminal Comeback does nothing.
   then, and it never starts Claude Code itself.
 
 A session you never typed in has nothing to resume, so it comes back as a new
-session in the same folder.
+session in the same folder. A session you open again with `claude --resume
+<id>` (or `/resume`) has a conversation already, so it's reported from the
+start, even in a folder it wasn't started in.
 
 ## When the note is erased
 
