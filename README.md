@@ -44,8 +44,16 @@ Claude Code doesn't yet ([anthropics/claude-code#112408](https://github.com/anth
 In Claude Code:
 
 ```
-/plugin marketplace add subils/Comeback
+/plugin marketplace add eckertCrypto/claude-comeback
 /plugin install comeback@comeback
+```
+
+If the original is installed, take it out first: it uses the same
+marketplace name.
+
+```
+/plugin uninstall comeback@comeback
+/plugin marketplace remove comeback
 ```
 
 There is nothing to configure. Every session you start from then on reports
@@ -139,7 +147,7 @@ and `--permission-mode bypassPermissions` are left out.
 
 | | |
 |---|---|
-| Claude Code | Tested on 2.1.335 |
+| Claude Code | Tested on 2.1.335; the resume of a session in another folder on 2.1.351 |
 | [Herdr](https://herdr.dev) | herdr-core 0.1.23 or later. Tested: the report is accepted, and a lost pane comes back in its conversation |
 | [Rex](https://www.superlogical.com/rex) | Not tested. Its built-in rule for `claude --resume <uuid>` matches what Comeback reports |
 | Other terminals and multiplexers | Any that implement OSC 7577 |
@@ -205,6 +213,15 @@ python3 test/test.py
 The tests check the script byte for byte against the examples published with
 the protocol, then run the real hook in every POSIX shell on the machine.
 [TESTING.md](TESTING.md) has the one test a script can't do: restarting your Mac.
+
+## This fork
+
+A fork of [subils/Comeback](https://github.com/subils/Comeback) with one
+change: a session opened with `claude --resume <id>` in a folder it wasn't
+started in is reported from the start. The original reported it as a new
+session until the first message, because Claude Code names its transcript
+under the current folder's project, where the file isn't. Everything else is
+the original's.
 
 ## License
 
